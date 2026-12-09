@@ -1,6 +1,6 @@
 # Custom-windows-build-guide
 Guide and PowerShell scripts to safely debloat Windows 11 (24H2/25H2/26H2) without breaking core apps.
-```markdown
+
 # Custom Windows 11 Build Guide / Руководство по созданию чистого билда Windows 11
 
 This repository contains a guide and PowerShell scripts to safely debloat the official Windows 11 ISO image from bloatware, telemetry, and AI features without breaking core system functionality.
@@ -211,7 +211,37 @@ Dism /Unmount-Image /MountDir:C:\Mount /Commit
 ---
 1. Подключите интернет и запустите Центр обновления Windows для установки драйверов.
 2. Отключите windows defender при необходимости.
-```
+---
+---
+## Step 6: Post-Installation Automation (Optional)
+
+If you want to automatically apply privacy tweaks, disable hibernation, and install essential apps (Steam, Discord, Chrome, WinRAR), use our PowerShell script.
+
+1. Download the `install_apps.ps1` file from this repository to your Desktop.
+2. Right-click the Start button and open **Terminal (Admin)** or **Windows PowerShell (Admin)**.
+3. By default, Windows blocks PowerShell scripts. To allow it for this session, run:
+   ```powershell
+   Set-ExecutionPolicy Bypass -Scope Process -Force
+4. Run the script (replace YourUsername with your actual Windows username):
+   ```powershell
+   & "C:\Users\YourUsername\Desktop\install_apps.ps1"
+5. Wait for the script to finish and restart your PC.
+---
+Шаг 6: Автоматическая настройка после установки (Опционально)
+
+Если вы хотите автоматически применить настройки конфиденциальности, отключить гибернацию и установить базовые программы (Steam, Discord, Chrome, WinRAR), используйте наш PowerShell-скрипт.
+
+1. Скачайте файл install_apps.ps1 из этого репозитория на свой Рабочий стол.
+
+2. Нажмите правой кнопкой мыши на кнопку «Пуск» и откройте «Терминал (Администратор)» или «Windows PowerShell (Администратор)».
+
+3. По умолчанию Windows блокирует запуск скриптов. Чтобы разрешить запуск только для текущего окна, выполните команду:
+    ```powershell
+    Set-ExecutionPolicy Bypass -Scope Process -Force
+4. Запустите скрипт (замените ВашеИмя на имя вашей учетной записи Windows):
+    ```powershell
+    & "C:\Users\ВашеИмя\Desktop\install_apps.ps1"
+5. Дождитесь окончания работы скрипта и перезагрузите ПК.
 ---
 ## Credits / Благодарности
 
